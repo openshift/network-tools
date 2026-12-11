@@ -35,3 +35,11 @@ Extends [#Default]().
 
 ## Scripts
 `scripts` contain more complicated logic that is used in some make targets.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development workflow, PR guidelines,
+and how to regenerate checked-in makefile logs.
+
+For architecture details, see [ARCHITECTURE.md](ARCHITECTURE.md). For AI agent
+instructions, see [AGENTS.md](AGENTS.md) ([CLAUDE.md](CLAUDE.md) references it via `@AGENTS.md`).
