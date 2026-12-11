@@ -14,15 +14,26 @@ In particular, it queries:
 - jira (RHOCPPRIO project) for escalations.
 
 ## Download source code and install dependencies
+The dependencies require Python 3.10 or later. On RHEL 9 the default `python3` is 3.9, so replace `python3` below with a newer installed interpreter (e.g. `python3.12`).
+Use `--upgrade` so that re-running the install picks up patched releases.
+In each new shell, run `source ~/jira-scripts-venv/bin/activate` before using the scripts.
 ```
 $ git clone https://github.com/openshift/network-tools && pushd network-tools/jira-scripts
 
 $ cat requirements.txt
-jira
+certifi>=2026.10.18
+jira>=3.10.5
+python-bugzilla>=3.3.0
 python-dateutil
+requests>=2.34.2
+tabulate>=0.9.0
+urllib3>=2.8.0
 
+$ python3 --version  # must be 3.10 or later
+$ python3 -m venv ~/jira-scripts-venv
+$ source ~/jira-scripts-venv/bin/activate
 $ pip install --upgrade pip
-$ pip install -r requirements.txt
+$ pip install --upgrade -r requirements.txt
 ```
 
 ## Configure jira client

@@ -1,5 +1,5 @@
 module github.com/openshift/network-tools
 
-go 1.22.0
+go 1.26.0
 
-require github.com/openshift/build-machinery-go v0.0.0-20200917070002-f171684f77ab
+require github.com/openshift/build-machinery-go v0.0.0-20260902143904-520f675c892b
