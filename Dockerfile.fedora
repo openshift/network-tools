@@ -5,11 +5,11 @@
 # This image is only for development environment, so please DO NOT DEPLOY
 # this image in any production environment.
 #
-FROM registry.ci.openshift.org/ocp/4.12:ovn-kubernetes AS ovnkube-trace
+FROM quay.io/openshift/origin-ovn-kubernetes:5.1 AS ovnkube-trace
 
-FROM registry.ci.openshift.org/ocp/4.12:tools AS tools
+FROM quay.io/openshift/origin-tools:5.1 AS tools
 
-FROM fedora:latest
+FROM quay.io/fedora/fedora:45@sha256:b3b438b89e562a9a3a9b4fb0fc3ad011a9e251dc9d4212d4bc0f0d18ec407fc7
 COPY --from=ovnkube-trace /usr/bin/ovnkube-trace /usr/bin/
 COPY --from=tools /usr/bin/oc /usr/bin/oc
 
@@ -62,7 +62,7 @@ RUN INSTALL_PKGS="\
     wireshark-cli \
     xfsprogs \
     " && \
-    yum -y install --setopt=tsflags=nodocs --setopt=skip_missing_names_on_install=False $INSTALL_PKGS && \
+    yum -y install --setopt=tsflags=nodocs $INSTALL_PKGS && \
     yum clean all && rm -rf /var/cache/*
 
 COPY debug-scripts/ /opt/bin/

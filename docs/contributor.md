@@ -55,10 +55,6 @@ where the scope reduces, e.g. if a script only works for ovn-k clusters, it shou
 
 To test a new version on the cluster use `Dockerfile.fedora`
 1. Build an image `docker build -f Dockerfile.fedora . -t quay.io/<username>/network-tools:v1`
-   
-   if you get error accessing `registry.ci.openshift.org`, 
-   1. get your token from https://oauth-openshift.apps.ci.l2s4.p1.openshiftapps.com/oauth/token/request
-   2. run `podman login --authfile ~/.docker/config.json -u <username> -p <token> registry.ci.openshift.org`
 2. Push `docker push quay.io/<username>/network-tools:v1`
 3. Make sure repo is public or setup secrets for your repo
 4. Use this image to run must-gather 
